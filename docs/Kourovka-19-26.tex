@@ -1,0 +1,280 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,scheme=plain]{ctexart}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=15pt,headsep=10pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,fancyhdr}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}}{}
+\IfFontExistsTF{Microsoft YaHei}{\setCJKsansfont[BoldFont={Microsoft YaHei Bold}]{Microsoft YaHei}}{}
+\definecolor{navy}{HTML}{122D44}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{grey}{HTML}{50667A}
+\definecolor{mist}{HTML}{EAF5F3}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Hamidoune's inequality for product sets | Kourovka 19.26}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\sm}{\setminus}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\spc}{\hspace{.6em}}
+\newcommand{\pno}[2]{\pdfbookmark[1]{#2}{sec#1}\noindent{\sffamily\bfseries\Large\color{teal}#1}\quad{\sffamily\bfseries\LARGE\color{navy}#2}\par\vspace{3pt}}
+\newcommand{\subt}[1]{\par\addvspace{5pt}\noindent{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\hl}[1]{\par\smallskip\noindent\begingroup\raggedright\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\fml}{\displaystyle |A|+|B|-\frac{|AB|}{2}-\frac{|A\cdot_2 B|}{2}\ \leq\ k(A\cdot_2 B).}
+\newcommand{\topline}{群论\quad/\quad 乘积集合}
+\newcommand{\btm}{中文证明\quad\textbullet\quad 2026 年 12 月 13 日}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}KOUROVKA\quad\textcolor{teal}{19.26}}
+\fancyhead[R]{\small\sffamily\color{grey}\topline}
+\fancyfoot[L]{\small\sffamily\color{grey}\btm}
+\fancyfoot[R]{\small\sffamily\bfseries\color{navy}\thepage\enspace/\enspace 8}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourceA}{\href{https://arxiv.org/pdf/1401.0300v46\#page=135}{\textit{The Kourovka Notebook}, v46, p.\ 135}}
+\newcommand{\sourceB}{\href{https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt.pdf\#page=144}{December 2026, p.\ 144}}
+\newcommand{\sourceC}{\href{https://doi.org/10.1016/j.ejc.2013.05.015}{W.\ Dicks \& O.\ Serra, \textit{European J.\ Combin.} 34 (2013), 1326--1330}}
+\begin{document}
+\color{navy}
+\linespread{1}\fontsize{12.5pt}{18pt}\selectfont
+\pno{01}{任意群中的 Hamidoune 不等式}
+设 $G$ 是任意群，$A,B\subseteq G$ 是有限子集，且 $|A|,|B|\ge2$。记 $AB$ 为所有乘积 $ab$ 组成的集合，$A\cdot_2 B$ 为至少有两种不同有序对表示的乘积所成的集合。对有限集 $D$，定义
+\[
+ k(D)=\max\bigl(\{2\}\cup\{|gH|:H\le G,\ g\in G,\ gH\subseteq D\}\bigr).
+\]
+\hl{\textbf{定理}\quad 第 19.26 题的答案是肯定的。对上述任意 $G,A,B$，都有
+\[\fml\]}
+\subt{把只出现一次的乘积计入分数}
+对有限集 $P,Q$ 构造一个矩形表，在位置 $(a,b)$ 填入 $ab^{-1}$。对给定的允许集合 $D$，将表中不属于 $D$ 的位置称为缺位。定义
+\[
+ E_D(P,Q)=|\{(p,q)\in P\times Q:pq^{-1}\notin D\}|,\qquad
+ F_D(P,Q)=2(|P|+|Q|)-E_D(P,Q).
+\]
+两个缺位即使填了相同的元素，也要计两次。若不同缺位填入的元素总是不同，就称缺位的标号互异。取 $P=A,\ Q=B^{-1},\ D=A\cdot_2 B$ 时，缺位恰好对应只出现一次的乘积，因而标号互异，且
+\[
+ E_D(A,B^{-1})=|AB|-|D|.
+\]
+所以只须证明，若 $|P|,|Q|\ge2$，缺位标号互异，$k\ge2$ 是整数，且 $D$ 内所有左陪集大小至多为 $k$，则
+\[
+              F_D(P,Q)\le 2(|D|+k). \tag{1}
+\]
+\subt{证明思路}
+先允许缺位标号重复。若分数超过式 (1) 的界，极值表的较小一侧必是陪集。由此得到一个恰好只有一个元素不属于 $D$ 的大陪集。回到原表后，这个元素至多出现一次。沿着该陪集把表分为四块，就能排除分数过高的情况。
+
+\textbf{陪集判据}\quad 非空集合 $C$ 是左陪集，当且仅当 $a,b,c\in C$ 蕴含 $ab^{-1}c\in C$。取 $g\in C$，此条件使 $g^{-1}C$ 对乘法和取逆封闭。反向直接代入即可。特别地，取逆和右平移都保持这一性质。
+\vfill
+{\small\color{grey}题源与背景\quad \sourceA\quad/\quad \sourceB\\\sourceC\quad\hyperlink{sec05.1}{English proof, p.\ 5}}
+\clearpage
+\pno{02}{极值表的较小一侧是陪集}
+固定 $D$，简记 $d=|D|,\ p=|P|,\ q=|Q|,\ E=E_D,\ F=F_D$。这一页允许缺位标号重复。每列中属于 $D$ 的元素至多有 $d$ 个，因为固定第二坐标时，第一坐标到表中元素的映射是单射。同行的情形也一样。因此
+\[
+ E(P,Q)\ge (p-d)q,\qquad E(P,Q)\ge(q-d)p. \tag{2}
+\]
+若 $p,q\ge2$ 且 $F(P,Q)>2d+4$，则 $3\le p,q\le d+1$。事实上，$q=2$ 时第一式给出 $F\le2d+4$。若 $p\ge d+2$，则第一式给出 $F\le2d+4-(p-d-2)(q-2)$。交换两侧的推理相同。
+
+\subt{选取极值表}
+假定某张表超过式 (1) 的界。在所有 $p,q\ge2$ 的表中，先取 $F$ 最大者，再依次使 $p+q$ 和 $\min(p,q)$ 最小。上面的界保证即使 $G$ 无限也能取到极值。删除有至少两个缺位的一行或一列不会降低分数，故极值表每行每列至多一个缺位。若有必要，把 $(D,P,Q)$ 换成 $(D^{-1},Q,P)$。此操作保持分数及各项最优性，故可设 $p\ge q$。
+
+对任意 $R,S$，有
+\[
+ F(P,Q)+F(R,S)\le F(P\cup R,Q\cap S)+F(P\cap R,Q\cup S). \tag{3}
+\]
+大小项之和不变。原来两表共有的位置仍在两张新表中。原来只出现于一表的位置在新表中至多出现一次。两张旧表都没有的位置不可能凭空出现。因此缺位总数不增加。
+
+\subt{用平移检验封闭性}
+任取不同的 $u,v\in Q$，令 $x=v^{-1}u$，并在式 (3) 取 $R=Px,\ S=Qx$。同时右移不改变表中元素。设原表 $u,v$ 两列分别有 $e_u,e_v$ 个缺位，令 $s=e_u+e_v\le\min(2,E(P,Q))$。并集 $P\cup R$ 的 $u$ 列至多有 $s$ 个缺位。因此
+\[
+ |P\cup R|\le d+s,\qquad |P\cap R|\ge2p-d-s\ge2.
+\]
+最后一步用到 $2p-d>2+E(P,Q)/2$ 以及 $s\le\min(2,E(P,Q))$，并取整数界。
+
+若 $Q\cap S=\{u\}$，设新列有 $e\le2$ 个缺位。第一张新表的分数至多为 $2(d+e+1)-e\le2d+4$。第二张新表就会超过最大分数，矛盾。因此两张新表都合格，都达到最大分数。两表的边长之和相加为 $2(p+q)$，故各为 $p+q$。由第三项极值条件，$|Q\cap S|\ge q$，于是 $Qx=Q$。对 $u=v$ 这也成立，所以 $Q$ 满足陪集判据。
+\clearpage
+\pno{03}{只缺一个元素的大陪集}
+\subt{允许标号重复时的界}
+继续考察极值表。由式 (2) 得 $F(P,Q)\le2(d+q)$，所以 $q>k$。任取一行 $a\in P$，该行的标号组成大小为 $q$ 的左陪集 $aQ^{-1}$。由于 $D$ 不含这么大的陪集，每行必须恰有一个缺位。另一方面每列至多有一个，故 $p=E(P,Q)\le q$。于是 $p=q$，最大分数为 $3q$。如果先前交换过两侧，就把这个陪集取逆。
+
+这说明，对任意原始表，只要它的分数大于 $2(d+k)$，就存在大小为 $h$ 的左陪集 $C$ 满足
+\[
+ |C\sm D|=1,\qquad F(P,Q)\le3h,\qquad 2(d+k)<3h. \tag{4}
+\]
+由于 $h\le d+1$，任意两侧大小至少为 $2$ 的表都有
+\[
+ F_D(P,Q)\ \le\ \max\{2(d+k),\,3(d+1)\}. \tag{5}
+\]
+如果某一侧只有一个元素，另一侧非空，且每行每列至多有一个缺位，那么另一侧的大小至多为 $d+1$，所以式 (5) 仍成立。
+
+\subt{回到缺位标号互异的原表}
+假设式 (1) 有反例，选取 $p+q$ 最小的反例。删除行列的理由与前页相同，故每行每列至多有一个缺位。由式 (4) 取 $C$。记 $C\sm D=\{z\}$，$R=D\sm C$，$r=|R|$。于是
+\[
+ d=h-1+r,\qquad h>2r+2k-2.
+\]
+若一个非空子矩形内所有标号都在 $C$ 外，则把 $D$ 换成 $R$ 不改变缺位。$R$ 中的陪集大小也至多为 $k$，故由式 (5)，该子矩形的分数至多为
+\[
+ \max\{2(r+k),\,3(r+1)\}\ \le\ d+k. \tag{6}
+\]
+这里使用 $k\ge2$ 和 $h\ge2r+2k-1$。整张表的分数大于 $2(d+k)$，所以表中必有一个元素 $xy^{-1}\in C$。令
+\[
+ U=\{a\in P:ay^{-1}\in C\},\qquad
+ V=\{b\in Q:xb^{-1}\in C\}.
+\]
+两者都非空。由陪集判据，$U\times V$ 内的元素都在 $C$ 中，因为
+$ab^{-1}=(ay^{-1})(xy^{-1})^{-1}(xb^{-1})$。同一等式反解另两个因子可知，两块交叉区域中的标号全在 $C$ 外。
+\clearpage
+\pno{04}{用四个子矩形排除反例}
+记 $U'=P\sm U,\ V'=Q\sm V$。各子矩形内的标号满足下表所列条件。
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $V$ & $V'$\\
+\midrule
+$U$  & 所有标号在 $C$ 内 & 所有标号在 $C$ 外\\
+$U'$ & 所有标号在 $C$ 外 & 无需限制\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subt{两块交叉区域都非空}
+若 $U'$ 和 $V'$ 都非空，则两块交叉区域各自满足式 (6)。它们合起来各用一次全部行和列，缺位总数不超过原表的缺位数。因此
+\[
+ F_D(P,Q)\le F_D(U,V')+F_D(U',V)\le 2(d+k),
+\]
+与反例假设矛盾。
+
+\subt{某块交叉区域为空}
+先证明 $|U|+|V|\le h+1$。集合 $U$ 和 $zV$ 都包含在大小为 $h$ 的 $Cy$ 里。第一项来自 $U$ 的定义，第二项来自
+\[
+ (zb)y^{-1}=z(xb^{-1})^{-1}(xy^{-1})\in C\qquad(b\in V).
+\]
+每个交点 $a=zb$ 都给出缺位 $ab^{-1}=z$。由于原表缺位标号互异，交点至多一个。由容斥即得所述上界。这是整个证明用到标号互异的关键一步。
+
+若 $V'=\varnothing$，则 $V=Q$ 且 $|Q|\ge2$。区域 $U'\times Q$ 的允许标号限于 $R$。由式 (2) 对任意两列计数，得 $2(|U'|-r)\le E_D(P,Q)$。于是
+\[
+ F_D(P,Q)\le 2(h+1+r)=2(d+2)\le 2(d+k).
+\]
+若 $U'=\varnothing$，对 $P\times V'$ 的任意两行计数，同理得出矛盾。故式 (1) 成立。代回第 1 页的 $A,B^{-1}$ 和 $A\cdot_2 B$ 即得定理。\hfill$\square$
+
+\hl{\raggedright\textbf{形式复核}\quad Lean 4.19.0 与 mathlib v4.19.0。主定理为 \texttt{K1926.hamidoune}，整数形式为 \texttt{K1926.kourovka\_19\_26}。用 \texttt{lake build} 编译后，运行 \texttt{lake env lean --run Audit.lean} 可重放内核检查。形式化定义与题意的对应关系仍可独立核对。本文不主张文献优先权。}
+\clearpage
+\renewcommand{\topline}{GROUP THEORY\quad/\quad PRODUCT SETS}
+\renewcommand{\btm}{English proof\quad\textbullet\quad 13 December 2026}
+\fontsize{11.8pt}{16.4pt}\selectfont
+\pno{05}{Hamidoune's inequality for product sets}
+Let $G$ be any group and let $A,B\subseteq G$ be finite sets of size at least two. Write $AB$ for the product set and $A\cdot_2B$ for the set of products that admit at least two distinct representations by ordered pairs in $A\times B$. For a finite set $D$, put
+\[
+ k(D)=\max\bigl(\{2\}\cup\{|gH|:H\le G,\ g\in G,\ gH\subseteq D\}\bigr).
+\]
+\hl{\textbf{Theorem.}\quad The answer to Problem 19.26 is affirmative. For all such $G,A,B$,
+\[\fml\]}
+\subt{Counting singly represented products}
+For finite $P,Q$ form a rectangular table with entry $pq^{-1}$ at position $(p,q)$. Given a finite set $D$ of allowed labels, call a position a miss if its entry lies outside $D$. Define
+\[
+ E_D(P,Q)=|\{(p,q)\in P\times Q:pq^{-1}\notin D\}|,\qquad
+ F_D(P,Q)=2(|P|+|Q|)-E_D(P,Q).
+\]
+Two misses carrying the same label contribute twice to $E_D$. For the table $P=A$, $Q=B^{-1}$ and $D=A\cdot_2 B$, the misses correspond exactly to singly represented products. In particular their labels are distinct and
+\[
+ E_D(A,B^{-1})=|AB|-|D|.
+\]
+It therefore suffices to show the following. Suppose $|P|,|Q|\ge2$, the misses have distinct labels, and every left coset contained in $D$ has size at most an integer $k\ge2$. Then
+\[
+              F_D(P,Q)\le 2(|D|+k). \tag{1}
+\]
+\subt{Strategy}
+First allow repeated labels among the misses. If the score exceeds the bound in (1), we show that the smaller side of an optimal table is a coset. This gives a large coset with exactly one element outside $D$. In the original table this exceptional label occurs at most once. A decomposition into four rectangles then rules out the excess.
+
+\textbf{Coset criterion.}\quad A nonempty set $C$ is a left coset if and only if it contains $ab^{-1}c$ whenever $a,b,c\in C$. Indeed, for $g\in C$ the ternary condition makes $g^{-1}C$ closed under products and inverses. The converse follows by substitution. Both inversion and right translation preserve the condition.
+\vfill
+{\small\color{grey}Problem and background\quad \sourceA\quad/\quad \sourceB\\\sourceC\quad\hyperlink{sec01.1}{中文证明，第 1 页}}
+\clearpage
+\pno{06}{An extremal table has a coset side}
+Fix $D$ and write $d=|D|,\ p=|P|,\ q=|Q|,\ E=E_D,\ F=F_D$. On this page the misses may repeat a label. For a fixed column, distinct rows give distinct entries, so at most $d$ positions in that column have labels in $D$. The same holds with the coordinates reversed. Thus
+\[
+ E(P,Q)\ge (p-d)q,\qquad E(P,Q)\ge(q-d)p. \tag{2}
+\]
+If $p,q\ge2$ and $F(P,Q)>2d+4$, then $3\le p,q\le d+1$. Indeed, for $q=2$ the first inequality gives $F\le2d+4$. For $p\ge d+2$ it gives $F\le2d+4-(p-d-2)(q-2)$. Apply the second inequality for the other two bounds.
+
+\subt{Choosing an optimum}
+Suppose some table violates (1). Among all tables with $p,q\ge2$, maximize $F$, then minimize $p+q$, then minimize $\min(p,q)$. The bounds just proved make these choices possible even when $G$ is infinite. Removing a row or column with two or more misses would preserve or increase the score. Hence each row and each column has at most one miss. By replacing $(D,P,Q)$ with $(D^{-1},Q,P)$ if necessary we may assume $p\ge q$. This operation preserves all three comparisons.
+
+For any $R,S$ we have
+\[
+ F(P,Q)+F(R,S)\le F(P\cup R,Q\cap S)+F(P\cap R,Q\cup S). \tag{3}
+\]
+The sum of the sizes is unchanged. A position belonging to both old tables belongs to both new tables. A position in exactly one old table belongs to at most one new table. No position outside both old tables is introduced.
+
+\subt{Testing closure by translation}
+Take distinct $u,v\in Q$. Put $x=v^{-1}u$ and take $R=Px,\ S=Qx$ in (3). Translating both sides on the right preserves all entries. If columns $u,v$ of the original table have $e_u,e_v$ misses, put $s=e_u+e_v\le\min(2,E(P,Q))$. Column $u$ on $P\cup R$ has at most $s$ misses. Consequently
+\[
+ |P\cup R|\le d+s,\qquad |P\cap R|\ge2p-d-s\ge2.
+\]
+For the last bound, $2p-d>2+E(P,Q)/2$ and $s\le\min(2,E(P,Q))$ give $2p-d-s>1$.
+
+If $Q\cap S=\{u\}$, let $e\le2$ count misses in the new column. The first new score is at most $2(d+e+1)-e\le2d+4$. The second would exceed the optimum. Thus both new tables are admissible and both maximize $F$. Their side sums add up to $2(p+q)$, so both equal $p+q$. The final tie breaker gives $|Q\cap S|\ge q$. Hence $Qx=Q$, also true for $u=v$. The coset criterion applies to $Q$.
+\clearpage
+\pno{07}{A large coset with one missing label}
+\subt{A bound allowing repeated labels}
+Continue with the optimal table. By (2), $F(P,Q)\le 2(d+q)$ and hence $q>k$. For each $a\in P$ the labels in row $a$ form a coset $aQ^{-1}$ of size $q$. No such coset is contained in $D$. Hence every row has exactly one miss. Since each column has at most one, $p=E(P,Q)\le q$. Thus $p=q$ and the maximum score is $3q$. If we inverted the labels earlier, take the inverse of the resulting coset.
+
+It follows that for any original table whose score exceeds $2(d+k)$ there is a left coset $C$ of size $h$ with
+\[
+ |C\sm D|=1,\qquad F(P,Q)\le 3h,\qquad 2(d+k)<3h. \tag{4}
+\]
+Since $h\le d+1$, every table with both sides of size at least two satisfies
+\[
+ F_D(P,Q)\ \le\ \max\{2(d+k),\,3(d+1)\}. \tag{5}
+\]
+If one side is a singleton and the other is nonempty, (5) still holds provided each row and each column has at most one miss. Indeed, the other side then has size at most $d+1$.
+
+\subt{Return to a table with distinct missing labels}
+Suppose (1) fails. Choose a counterexample minimizing $p+q$. The deletion argument from the previous page again gives at most one miss per row and per column. Take $C$ as in (4), write $C\sm D=\{z\}$, and put $R=D\sm C$ and $r=|R|$. Then
+\[
+ d=h-1+r,\qquad h>2r+2k-2.
+\]
+On any nonempty subrectangle whose labels all lie outside $C$, changing the allowed set from $D$ to $R$ preserves all misses. Every coset in $R$ still has size at most $k$. By (5) the score on this subrectangle is at most
+\[
+ \max\{2(r+k),\,3(r+1)\}\ \le\ d+k. \tag{6}
+\]
+Here we used $k\ge2$ and $h\ge 2r+2k-1$. Since the whole table scores more than $2(d+k)$, there must be an entry $xy^{-1}\in C$. Put
+\[
+ U=\{a\in P:ay^{-1}\in C\},\qquad
+ V=\{b\in Q:xb^{-1}\in C\}.
+\]
+Both sets are nonempty. For $a\in U,\ b\in V$ the identity
+$ab^{-1}=(ay^{-1})(xy^{-1})^{-1}(xb^{-1})$ and the coset criterion give $ab^{-1}\in C$. Solving the same identity for either outer factor shows that both off-diagonal rectangles have all labels outside $C$.
+\clearpage
+\pno{08}{Ruling out a counterexample}
+Let $U'=P\sm U$ and $V'=Q\sm V$. The decomposition on the previous page gives the following constraints.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $V$ & $V'$\\
+\midrule
+$U$  & all labels in $C$ & all labels outside $C$\\
+$U'$ & all labels outside $C$ & unrestricted\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subt{Both off-diagonal rectangles are nonempty}
+If $U'$ and $V'$ are both nonempty, apply (6) to the two off-diagonal rectangles. Together they count each row and column once, and their misses form a subset of the original misses. It follows that
+\[
+ F_D(P,Q)\le F_D(U,V')+F_D(U',V)\le 2(d+k),
+\]
+a contradiction.
+
+\subt{An off-diagonal rectangle is empty}
+First we prove $|U|+|V|\le h+1$. The sets $U$ and $zV$ both lie in $Cy$, which has size $h$. For $U$ this follows from the definition, and for $zV$ it follows from
+\[
+ (zb)y^{-1}=z(xb^{-1})^{-1}(xy^{-1})\in C\qquad(b\in V).
+\]
+Each point $a=zb$ of their intersection gives a miss $ab^{-1}=z$. Distinct missing positions have distinct labels in the original table, so there is at most one intersection point. Inclusion-exclusion now gives the bound. This is where the distinctness hypothesis is essential.
+
+If $V'=\varnothing$, then $V=Q$ and $|Q|\ge2$. All allowed labels in $U'\times Q$ lie in $R$. Counting misses in any two columns gives $2(|U'|-r)\le E_D(P,Q)$. Hence
+\[
+ F_D(P,Q)\le 2(h+1+r)=2(d+2)\le 2(d+k).
+\]
+If $U'=\varnothing$, count misses in any two rows of $P\times V'$ instead. Both cases contradict our choice of table. This proves (1). Taking $P=A$, $Q=B^{-1}$ and $D=A\cdot_2 B$ finishes the proof.\nobreak\hfill$\square$
+
+\hl{\textbf{Formal verification.}\quad The project uses Lean 4.19.0 and mathlib v4.19.0. The main theorems are \texttt{K1926.hamidoune} and the integer formulation \texttt{K1926.kourovka\_19\_26}. After \texttt{lake build}, run \texttt{lake env lean --run Audit.lean} for kernel replay. The correspondence between the published problem and the formal definitions merits independent review. No priority claim is made here.}
+\end{document}

@@ -1,0 +1,8 @@
+/.lake/
+/_local/
+*.olean
+*.ilean
+*.trace
+*.aux
+*.log
+*.out
