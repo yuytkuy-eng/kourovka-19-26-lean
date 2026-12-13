@@ -1,6 +1,6 @@
 # Kourovka 19.26 · Hamidoune's inequality for arbitrary groups
 
-[中文](README.md) · **English** · [Bilingual proof, English on pages 5–8](docs/Kourovka-19-26.pdf) · [TeX source](docs/Kourovka-19-26.tex)
+[中文](README.md) · **English**
 
 **The answer is yes.** The ambient group $G$ may be infinite and nonabelian. The sets $A,B\subseteq G$ are finite and have at least two elements each.
 

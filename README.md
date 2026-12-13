@@ -1,6 +1,6 @@
 # Kourovka 19.26 · 任意群中的 Hamidoune 不等式
 
-**中文** · [English](README.en.md) · [中英双语证明 PDF](docs/Kourovka-19-26.pdf) · [TeX 源码](docs/Kourovka-19-26.tex)
+**中文** · [English](README.en.md)
 
 **答案是肯定的。** 群 $G$ 可以是无限群，也可以是非交换群。只要求 $A,B$ 是 $G$ 的有限子集且各自至少有两个元素。
 
